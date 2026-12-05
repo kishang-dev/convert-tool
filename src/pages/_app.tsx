@@ -1,8 +1,8 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
+import SplashCursor from "@/components/SplashCursor";
 import { useEffect } from "react";
 import { useAuthStore } from "@/store/authStore";
-import SplashCursor from "@/components/SplashCursor";
 import Head from "next/head";
 import { ThemeProvider } from "next-themes";
 import Script from "next/script";
