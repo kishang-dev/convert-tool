@@ -11,7 +11,7 @@ export interface ToolSEOMetadata {
 export const MASTER_SEO_DATA: Record<string, ToolSEOMetadata> = {
     // --- Core & Static Pages ---
     "home": {
-        title: "ToolBasketAI — 75+ Free Online PDF, Image, Developer & AI Tools",
+        title: "ToolBasketAI — 150+ Free Online PDF, Image, Developer & AI Tools",
         description: "Convert, merge, split, compress PDFs, resize images, format JSON/SQL client-side, extract OCR text, and build AI resumes online for free. 100% private, no signup, no watermark.",
         keywords: [
             "free online pdf tools", "merge pdf free", "compress pdf online", "pdf to word converter",
@@ -20,14 +20,14 @@ export const MASTER_SEO_DATA: Record<string, ToolSEOMetadata> = {
             "no watermark free tools", "online document converter", "ToolBasketAI"
         ],
         faqs: [
-            { question: "What is ToolBasketAI?", answer: "ToolBasketAI is an all-in-one free online suite of 75+ document, PDF, image, developer, and AI tools." },
+            { question: "What is ToolBasketAI?", answer: "ToolBasketAI is an all-in-one free online suite of 150+ document, PDF, image, developer, and AI tools." },
             { question: "Are all tools 100% free to use?", answer: "Yes, all tools are completely free with no usage limits, watermark, or hidden subscription fees." },
             { question: "Is my uploaded data safe and private?", answer: "All file processing is encrypted. Files uploaded to servers are automatically deleted within 24 hours, and text/developer tools run 100% client-side in your browser." }
         ]
     },
     "tools": {
         title: "All Free Online Tools Directory — PDF, Image, Developer & AI Tools",
-        description: "Browse 75+ free online web tools. Convert PDFs, edit images, format JSON & SQL, run OCR text recognition, generate hashes, and build resumes with zero signup.",
+        description: "Browse 150+ free online web tools. Convert PDFs, edit images, format JSON & SQL, run OCR text recognition, generate hashes, and build resumes with zero signup.",
         keywords: [
             "all free online tools", "online web tools list", "free pdf converters online",
             "developer tools online", "image editing tools online", "ocr text recognition tools",

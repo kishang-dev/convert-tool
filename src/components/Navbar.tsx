@@ -54,7 +54,7 @@ export default function Navbar() {
     const navItems = [
         { href: '/', label: 'Home', exact: true },
         { href: '/tools', label: 'Tools', exact: false },
-        { href: '/blog', label: 'Blog', exact: false },
+        { href: '/blog', label: 'Blogs', exact: false },
         { href: '/about', label: 'About', exact: false },
         { href: '/contact', label: 'Contact', exact: false },
     ];
@@ -139,6 +139,8 @@ export default function Navbar() {
                         >
                             Features
                         </a>
+                        {navLink('/tools', 'Tools')}
+                        {navLink('/blog', 'Blogs')}
                         {navLink('/about', 'About')}
                         {navLink('/contact', 'Contact')}
                     </nav>

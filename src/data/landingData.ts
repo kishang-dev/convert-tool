@@ -285,5 +285,5 @@ export const freeFeatures = [
     'AI Diagram & Resume Maker',
     '24h Automatic File Cleanup',
     'No Sign-up or Registration',
-    'All 75+ Online Tools Included',
+    'All 150+ Online Tools Included',
 ];

@@ -251,7 +251,7 @@ export default function AllToolsPage() {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Search 75+ tools (e.g. merge pdf, json formatter, resize image)..."
+                            placeholder="Search 150+ tools (e.g. merge pdf, json formatter, resize image)..."
                             className="w-full pl-12 pr-4 py-3 bg-[var(--surface)] border border-[var(--border-strong)] rounded-full text-sm text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors shadow-sm"
                         />
                     </div>
