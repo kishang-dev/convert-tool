@@ -34,7 +34,7 @@ const SITE_NAME = 'ToolBasketAI';
 const BASE_URL = 'https://toolbasketai.com';
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image/index.png`;
 const DEFAULT_DESCRIPTION =
-  'ToolBasketAI is your all-in-one free online toolkit. Convert PDFs, merge & compress PDF without quality loss, resize & crop images, format JSON/XML/SQL client-side, generate secure hashes, build AI resumes, extract OCR text, and 75+ free tools — 100% private, fast & secure.';
+  'ToolBasketAI is your all-in-one free online toolkit. Convert PDFs, merge & compress PDF without quality loss, resize & crop images, format JSON/XML/SQL client-side, generate secure hashes, build AI resumes, extract OCR text, and 150+ free tools — 100% private, fast & secure.';
 const DEFAULT_KEYWORDS = [
   'free online tools',
   'free PDF converter online',
