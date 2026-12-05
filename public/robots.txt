@@ -4,8 +4,9 @@ Allow: /
 
 # Block private/internal paths
 Disallow: /api/
-Disallow: /auth/reset-password/
+Disallow: /auth/
 Disallow: /admin/
+Disallow: /ads-preview
 Disallow: /profile
 Disallow: /history
 Disallow: /my-resumes

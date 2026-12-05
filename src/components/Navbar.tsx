@@ -53,6 +53,8 @@ export default function Navbar() {
 
     const navItems = [
         { href: '/', label: 'Home', exact: true },
+        { href: '/tools', label: 'Tools', exact: false },
+        { href: '/blog', label: 'Blog', exact: false },
         { href: '/about', label: 'About', exact: false },
         { href: '/contact', label: 'Contact', exact: false },
     ];

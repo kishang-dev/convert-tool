@@ -185,12 +185,15 @@ export default function SEO({
       : `${title} | ${SITE_NAME}`
     : `${SITE_NAME} — Free Online PDF, Image, Developer & AI Tools`;
 
-  // Format Canonical URL
-  const cleanCanonical = activeCanonical
+  // Format Canonical URL (strip trailing slash except for root)
+  const rawCanonical = activeCanonical
     ? activeCanonical.startsWith('http')
       ? activeCanonical
       : `${BASE_URL}${activeCanonical.startsWith('/') ? '' : '/'}${activeCanonical}`
     : BASE_URL;
+  const cleanCanonical = rawCanonical.length > BASE_URL.length && rawCanonical.endsWith('/')
+    ? rawCanonical.slice(0, -1)
+    : rawCanonical;
 
   // Resolve OG Image URL
   let rawOgImage = ogImage;
@@ -215,6 +218,19 @@ export default function SEO({
   const finalOgImage = rawOgImage!.startsWith('http')
     ? rawOgImage!
     : `${BASE_URL}${rawOgImage!.startsWith('/') ? '' : '/'}${rawOgImage!}`;
+
+  // Organization Schema for Homepage
+  const organizationSchema = isHomePage
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        'name': SITE_NAME,
+        'url': BASE_URL,
+        'logo': `${BASE_URL}/og-image/index.png`,
+        'description': DEFAULT_DESCRIPTION,
+        'sameAs': ['https://twitter.com/toolbasketai'],
+      }
+    : null;
 
   // WebSite Schema for Homepage with SearchAction
   const websiteSchema = isHomePage
@@ -306,6 +322,7 @@ export default function SEO({
 
   // Collect all structured data schemas into an array
   const allSchemas: object[] = [];
+  if (organizationSchema) allSchemas.push(organizationSchema);
   if (websiteSchema) allSchemas.push(websiteSchema);
   if (applicationSchema) allSchemas.push(applicationSchema);
   if (faqSchema) allSchemas.push(faqSchema);
@@ -346,6 +363,8 @@ export default function SEO({
       <meta name="keywords" content={keywordString} />
       <meta name="author" content="ToolBasketAI" />
       <link rel="canonical" href={cleanCanonical} />
+      <link rel="alternate" hrefLang="en" href={cleanCanonical} />
+      <link rel="alternate" hrefLang="x-default" href={cleanCanonical} />
       {noIndex ? (
         <meta name="robots" content="noindex, nofollow" />
       ) : (
@@ -358,6 +377,7 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={finalOgImage} />
+      <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:site_name" content={SITE_NAME} />
@@ -369,6 +389,7 @@ export default function SEO({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={finalOgImage} />
+      <meta name="twitter:image:alt" content={fullTitle} />
       <meta name="twitter:site" content="@toolbasketai" />
       <meta name="twitter:creator" content="@toolbasketai" />
 

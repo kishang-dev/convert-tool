@@ -142,6 +142,24 @@ export default function AllToolsPage() {
                     { name: 'Home', item: '/' },
                     { name: 'All Tools', item: '/tools' }
                 ]}
+                structuredData={{
+                    '@context': 'https://schema.org',
+                    '@type': 'CollectionPage',
+                    name: 'All Free Online Web Tools — ToolBasketAI',
+                    description: 'Explore 75+ free online converters, PDF editors, developer utilities, image optimizers, OCR tools, and AI tools.',
+                    url: 'https://toolbasketai.com/tools',
+                    mainEntity: {
+                        '@type': 'ItemList',
+                        numberOfItems: ALL_TOOLS.length,
+                        itemListElement: ALL_TOOLS.map((tool, idx) => ({
+                            '@type': 'ListItem',
+                            position: idx + 1,
+                            name: tool.title,
+                            description: tool.description,
+                            url: `https://toolbasketai.com${tool.href}`,
+                        })),
+                    },
+                }}
             />
             <Navbar />
 

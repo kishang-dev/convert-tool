@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
 import { blogApi } from '@/services/api';
 import { FiEdit, FiTrash2, FiUpload, FiImage, FiX } from 'react-icons/fi';
 import Image from 'next/image';
@@ -133,6 +134,7 @@ export default function AdminBlogs() {
 
     return (
         <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+            <SEO title="Admin Blogs" noIndex={true} />
             <Navbar />
             <main className="max-w-6xl mx-auto px-6 py-12">
                 <div className="mb-10 flex flex-wrap justify-between items-center gap-4">
