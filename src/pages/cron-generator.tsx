@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ToolSEOContent from '@/components/ToolSEOContent';
+import AdBanner from '@/components/AdBanner';
 
 const PRESETS = [
     { label: 'Every minute', expr: '* * * * *' },
@@ -30,6 +31,7 @@ export default function CronGenerator() {
             <Navbar />
             <main className="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
                 <Breadcrumbs items={[{ label: 'Tools', href: '/tools' }, { label: 'Cron Generator', href: '/cron-generator' }]} />
+                <AdBanner adFormat="responsive" label="Advertisement" className="my-6" adSlot="2285841467" />
                 <h1 className="text-3xl md:text-4xl font-extrabold mt-4 mb-2">Cron Expression Generator</h1>
                 <p className="text-[var(--text-muted)] mb-6">Create and inspect 5-field cron schedules for Linux, Node.js, and CI/CD.</p>
 

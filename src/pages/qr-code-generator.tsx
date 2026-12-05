@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ToolSEOContent from '@/components/ToolSEOContent';
+import AdBanner from '@/components/AdBanner';
 import { FiDownload } from 'react-icons/fi';
 
 export default function QrCodeGenerator() {
@@ -26,6 +27,7 @@ export default function QrCodeGenerator() {
             <Navbar />
             <main className="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
                 <Breadcrumbs items={[{ label: 'Tools', href: '/tools' }, { label: 'QR Code Generator', href: '/qr-code-generator' }]} />
+                <AdBanner adFormat="responsive" label="Advertisement" className="my-6" adSlot="2285841467" />
                 <h1 className="text-3xl md:text-4xl font-extrabold mt-4 mb-2">Free QR Code Generator</h1>
                 <p className="text-[var(--text-muted)] mb-8">Generate high-resolution QR codes for links, text, and more.</p>
 

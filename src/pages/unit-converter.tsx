@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ToolSEOContent from '@/components/ToolSEOContent';
+import AdBanner from '@/components/AdBanner';
 
 const UNITS: Record<string, Record<string, number>> = {
     Length: { Meter: 1, Kilometer: 1000, Centimeter: 0.01, Mile: 1609.34, Foot: 0.3048, Inch: 0.0254 },
@@ -39,6 +40,7 @@ export default function UnitConverter() {
             <Navbar />
             <main className="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
                 <Breadcrumbs items={[{ label: 'Tools', href: '/tools' }, { label: 'Unit Converter', href: '/unit-converter' }]} />
+                <AdBanner adFormat="responsive" label="Advertisement" className="my-6" adSlot="2285841467" />
                 <h1 className="text-3xl md:text-4xl font-extrabold mt-4 mb-2">Universal Unit Converter</h1>
                 <p className="text-[var(--text-muted)] mb-6">Convert length, weight, and data storage units instantly.</p>
 

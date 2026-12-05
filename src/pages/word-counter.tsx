@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ToolSEOContent from '@/components/ToolSEOContent';
+import AdBanner from '@/components/AdBanner';
 
 export default function WordCounter() {
     const [text, setText] = useState('');
@@ -25,6 +26,7 @@ export default function WordCounter() {
             <Navbar />
             <main className="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
                 <Breadcrumbs items={[{ label: 'Tools', href: '/tools' }, { label: 'Word Counter', href: '/word-counter' }]} />
+                <AdBanner adFormat="responsive" label="Advertisement" className="my-6" adSlot="2285841467" />
                 <h1 className="text-3xl md:text-4xl font-extrabold mt-4 mb-2">Word & Character Counter</h1>
                 <p className="text-[var(--text-muted)] mb-8">Analyze word count, characters, sentences, and reading time in real time.</p>
 

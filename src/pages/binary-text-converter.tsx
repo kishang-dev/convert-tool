@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ToolSEOContent from '@/components/ToolSEOContent';
+import AdBanner from '@/components/AdBanner';
 
 export default function BinaryTextConverter() {
     const [text, setText] = useState('Hello');
@@ -22,6 +23,7 @@ export default function BinaryTextConverter() {
             <Navbar />
             <main className="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
                 <Breadcrumbs items={[{ label: 'Tools', href: '/tools' }, { label: 'Binary & Hex Converter', href: '/binary-text-converter' }]} />
+                <AdBanner adFormat="responsive" label="Advertisement" className="my-6" adSlot="2285841467" />
                 <h1 className="text-3xl md:text-4xl font-extrabold mt-4 mb-2">Binary & Hex Text Converter</h1>
                 <p className="text-[var(--text-muted)] mb-6">Translate text into 8-bit binary and hexadecimal values.</p>
 

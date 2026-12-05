@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ToolSEOContent from '@/components/ToolSEOContent';
+import AdBanner from '@/components/AdBanner';
 import { FiCopy, FiCheck } from 'react-icons/fi';
 
 function convertJsonToCsv(input: string): string {
@@ -41,6 +42,7 @@ export default function JsonToCsv() {
             <Navbar />
             <main className="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
                 <Breadcrumbs items={[{ label: 'Tools', href: '/tools' }, { label: 'JSON to CSV', href: '/json-to-csv' }]} />
+                <AdBanner adFormat="responsive" label="Advertisement" className="my-6" adSlot="2285841467" />
                 <h1 className="text-3xl md:text-4xl font-extrabold mt-4 mb-2">JSON to CSV Converter</h1>
                 <p className="text-[var(--text-muted)] mb-6">Convert JSON arrays to CSV format 100% client-side.</p>
 
