@@ -55,7 +55,7 @@ export default function BlogPost() {
                     <div className="h-8 bg-[var(--surface)] rounded w-1/3 mb-6" />
                     <div className="h-14 bg-[var(--surface)] rounded mb-4" />
                     <div className="h-[420px] bg-[var(--surface)] rounded-[24px] mb-8" />
-                    {[1,2,3].map(i => <div key={i} className="h-5 bg-[var(--surface)] rounded mb-3" />)}
+                    {[1, 2, 3].map(i => <div key={i} className="h-5 bg-[var(--surface)] rounded mb-3" />)}
                 </main>
                 <Footer />
             </div>
@@ -104,13 +104,23 @@ export default function BlogPost() {
 
             <Navbar />
 
-            <main className="flex-1 w-full max-w-4xl mx-auto px-6 py-8 md:py-12 animate-fadeIn">
-                <Breadcrumbs
-                    items={[
-                        { label: 'Blog', href: '/blog' },
-                        { label: blog.title, href: `/blog/${blog.slug}` }
-                    ]}
-                />
+            <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 md:py-12 animate-fadeIn">
+                <div className="mb-2 sm:hidden">
+                    <Breadcrumbs
+                        items={[
+                            { label: 'Blogs', href: '/blog' },
+                            { label: blog.title.length > 24 ? blog.title.slice(0, 24) + '...' : blog.title, href: `/blog/${blog.slug}` }
+                        ]}
+                    />
+                </div>
+                <div className="mb-2 hidden sm:block">
+                    <Breadcrumbs
+                        items={[
+                            { label: 'Blogs', href: '/blog' },
+                            { label: blog.title, href: `/blog/${blog.slug}` }
+                        ]}
+                    />
+                </div>
 
                 <Link href="/blog" className="inline-flex items-center gap-2 text-[var(--text-muted)] hover:text-[var(--accent)] font-['Poppins',sans-serif] font-semibold text-[14px] mb-8 transition-colors">
                     <FiArrowLeft size={16} /> Back to all articles
@@ -121,22 +131,22 @@ export default function BlogPost() {
                         <div className="inline-block bg-[var(--accent-soft)] text-[var(--accent)] text-[12px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full mb-6">
                             {blog.category}
                         </div>
-                        <h1 className="font-['Sora',sans-serif] font-extrabold text-[clamp(32px,5vw,52px)] leading-[1.15] tracking-[-.02em] text-[var(--text)] mb-6">
+                        <h1 className="font-['Sora',sans-serif] font-extrabold text-2xl sm:text-4xl md:text-[48px] leading-[1.2] tracking-[-.02em] text-[var(--text)] mb-4 sm:mb-6 break-words">
                             {blog.title}
                         </h1>
-                        <div className="flex flex-wrap items-center gap-6 text-[14px] text-[var(--text-muted)] font-['Poppins',sans-serif] font-medium border-b border-[var(--border)] pb-8 mb-8">
+                        <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-[13px] sm:text-[14px] text-[var(--text-muted)] font-['Poppins',sans-serif] font-medium border-b border-[var(--border)] pb-6 mb-6">
                             <span className="flex items-center gap-2"><FiUser size={16} className="text-[var(--accent)]" /> {blog.author}</span>
                             <span className="flex items-center gap-2"><FiCalendar size={16} className="text-[var(--accent)]" /> {blog.date}</span>
                             <span className="flex items-center gap-2"><FiClock size={16} className="text-[var(--accent)]" /> {blog.readTime}</span>
                         </div>
                     </div>
 
-                    <div className="rounded-[24px] overflow-hidden mb-12 shadow-[0_20px_50px_rgba(20,20,43,0.12)] border border-[var(--border)]">
-                        <Image src={blog.image} alt={blog.title} width={1200} height={500} className="w-full h-auto max-h-[500px] object-cover" />
+                    <div className="overflow-hidden mb-12 shadow-[0_20px_50px_rgba(20,20,43,0.12)] border border-[var(--border)]">
+                        <Image src={blog.image} alt={blog.title} width={1200} height={630} className="w-full h-auto object-contain" />
                     </div>
 
                     <div className="max-w-3xl mx-auto">
-                        <p className="text-xl sm:text-[22px] text-[var(--text)] leading-[1.7] font-['Sora',sans-serif] font-medium mb-10">
+                        <p className="text-base sm:text-[21px] text-[var(--text)] leading-[1.65] font-['Sora',sans-serif] font-medium mb-8">
                             {blog.excerpt}
                         </p>
                         <div className="prose prose-invert max-w-none">

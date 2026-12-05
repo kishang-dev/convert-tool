@@ -23,7 +23,7 @@ export default function LandingPage() {
     const [tab, setTab] = useState('all');
 
     const words = ['PDFs', 'Images', 'Documents', 'Conversions', 'Your Files', 'Any Task'];
-    const wcolors = ['#FF5C7A', '#22C55E', '#5D5FEF', '#F59E0B', '#EC4899', '#8B5CF6'];
+    const wcolors = ['var(--accent)', '#4F46E5', '#2563EB', '#0EA5E9', '#6366F1', 'var(--accent)'];
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -62,7 +62,7 @@ export default function LandingPage() {
                 .feature-card:hover .feature-icon-box {
                     background: var(--accent) !important;
                     border-color: var(--accent) !important;
-                    transform: scale(1.05) rotate(3deg);
+                    transform: translateY(-2px);
                 }
                 .feature-card:hover .feature-icon {
                     color: #fff !important;
@@ -93,6 +93,44 @@ export default function LandingPage() {
                 <HowItWorks />
                 <LandingBenefits />
                 <LandingAbout />
+
+                {/* SEO-Rich Editorial Overview & Internal Links */}
+                <section className="max-w-[1200px] mx-auto px-6 py-12">
+                    <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-8 md:p-10 space-y-6">
+                        <div className="max-w-3xl">
+                            <h2 className="font-['Sora',sans-serif] text-2xl md:text-3xl font-extrabold text-[var(--text)] mb-3">
+                                150+ Free Online PDF, Image, Developer &amp; SEO Tools in One Place
+                            </h2>
+                            <p className="text-[var(--text-muted)] text-sm md:text-base leading-relaxed">
+                                ToolBasketAI is built for speed, privacy, and zero friction. Whether you need to{' '}
+                                <a href="/merge-pdf" className="text-[var(--accent)] hover:underline font-medium">merge PDF files</a>,{' '}
+                                <a href="/compress-pdf" className="text-[var(--accent)] hover:underline font-medium">compress PDFs without quality loss</a>,{' '}
+                                <a href="/pdf-to-word" className="text-[var(--accent)] hover:underline font-medium">convert PDF to editable Word</a>,{' '}
+                                <a href="/image-compressor" className="text-[var(--accent)] hover:underline font-medium">compress PNG &amp; JPG images</a>, or{' '}
+                                <a href="/json-formatter" className="text-[var(--accent)] hover:underline font-medium">format JSON &amp; SQL client-side</a>, every utility runs fast with no watermarks and no mandatory sign-up.
+                            </p>
+                        </div>
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 text-sm">
+                            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                                <h3 className="font-bold text-[var(--text)] mb-1">PDF &amp; Document Suite</h3>
+                                <p className="text-xs text-[var(--text-muted)]">Merge, split, compress, rotate, unlock, watermark, and convert Word, Excel, and PowerPoint files.</p>
+                            </div>
+                            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                                <h3 className="font-bold text-[var(--text)] mb-1">Image &amp; Design Tools</h3>
+                                <p className="text-xs text-[var(--text-muted)]">Resize by pixel, crop, convert to WebP/PNG/JPG, generate QR codes, CSS gradients, and box shadows.</p>
+                            </div>
+                            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                                <h3 className="font-bold text-[var(--text)] mb-1">Developer &amp; Network</h3>
+                                <p className="text-xs text-[var(--text-muted)]">JSON/XML/SQL formatters, JWT decoder, DNS lookup, HTTP header checker, HMAC, and Chmod calculator.</p>
+                            </div>
+                            <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+                                <h3 className="font-bold text-[var(--text)] mb-1">SEO &amp; Productivity</h3>
+                                <p className="text-xs text-[var(--text-muted)]">SERP snippet preview, meta tag &amp; sitemap generators, keyword density, word counter, and EMI calculators.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 <FAQ />
                 <LandingPricing />
                 <LandingBlogs />
