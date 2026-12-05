@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Link from 'next/link';
+import { C } from '@/data/landingData';
 import {
     LuFileText as FileText,
     LuImage as Image,
@@ -293,36 +294,41 @@ export default function AllToolsPage() {
 
                 {/* Grid of Tools */}
                 {filteredTools.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {filteredTools.map((tool) => (
-                            <Link
-                                key={tool.id}
-                                href={tool.href}
-                                className="group p-5 bg-[var(--surface)] border border-[var(--border)] rounded-xl hover:border-[var(--accent)]/50 hover:shadow-md transition-all flex flex-col justify-between"
-                            >
-                                <div>
-                                    <div className="flex items-center justify-between mb-3">
-                                        <div className="p-2 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                                            {categoryIcons[tool.category]}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        {filteredTools.map((tool) => {
+                            const catKey = (tool.category === 'developer' ? 'dev' : tool.category) as keyof typeof C;
+                            const catInfo = C[catKey] || C.pdf;
+                            return (
+                                <Link
+                                    key={tool.id}
+                                    href={tool.href}
+                                    className="group p-4 bg-[var(--surface)] border border-[var(--border)] rounded-[14px] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] transition-all flex flex-col gap-2.5"
+                                >
+                                    <div className="flex items-start justify-between gap-2.5">
+                                        <div className="flex items-center gap-3 min-w-0">
+                                            <div
+                                                className="w-9 h-9 rounded-[10px] grid place-items-center shrink-0"
+                                                style={{ background: catInfo.tint, color: catInfo.color }}
+                                            >
+                                                {categoryIcons[tool.category]}
+                                            </div>
+                                            <div className="min-w-0">
+                                                <h3 className="font-bold text-[14px] text-[var(--text)] truncate">
+                                                    {tool.title}
+                                                </h3>
+                                                <div className="text-[11.5px] font-medium" style={{ color: catInfo.color }}>
+                                                    {catInfo.label}
+                                                </div>
+                                            </div>
                                         </div>
-                                        {tool.badge && (
-                                            <span className="px-2 py-0.5 text-xs font-semibold rounded bg-[var(--accent)]/10 text-[var(--accent)]">
-                                                {tool.badge}
-                                            </span>
-                                        )}
+                                        <ArrowRight size={15} className="text-[var(--text-muted)] group-hover:text-[var(--text)] group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
                                     </div>
-                                    <h3 className="font-bold text-base text-[var(--text)] group-hover:text-[var(--accent)] transition-colors mb-1">
-                                        {tool.title}
-                                    </h3>
-                                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                                    <p className="text-[12.5px] text-[var(--text-muted)] leading-[1.5] line-clamp-3">
                                         {tool.description}
                                     </p>
-                                </div>
-                                <div className="mt-4 pt-3 border-t border-[var(--border)]/50 flex items-center text-xs font-medium text-[var(--accent)] group-hover:translate-x-1 transition-transform">
-                                    Open Tool <ArrowRight size={14} className="ml-1" />
-                                </div>
-                            </Link>
-                        ))}
+                                </Link>
+                            );
+                        })}
                     </div>
                 ) : (
                     <div className="text-center py-16 text-[var(--text-muted)]">
