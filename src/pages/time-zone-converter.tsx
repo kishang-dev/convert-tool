@@ -18,14 +18,15 @@ export default function TimeZoneConverter() {
 }
 
 function ToolInner() {
-    const now = new Date();
+    const [now, setNow] = useState<Date | null>(null);
+    React.useEffect(() => { setNow(new Date()); }, []);
     const zones = ['UTC', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'];
     return (
         <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 space-y-2 text-sm font-mono">
             {zones.map((z) => (
-                <div key={z} className="flex justify-between p-2 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
+                <div key={z} className="flex flex-col sm:flex-row sm:justify-between gap-1 p-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
                     <span>{z}</span>
-                    <strong>{now.toLocaleString('en-US', { timeZone: z })}</strong>
+                    <strong>{now ? now.toLocaleString('en-US', { timeZone: z }) : 'Loading...'}</strong>
                 </div>
             ))}
         </div>

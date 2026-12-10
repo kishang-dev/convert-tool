@@ -37,7 +37,7 @@ export default function QrCodeGenerator() {
                             <label className="block text-sm font-medium mb-1">URL or Text</label>
                             <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} className="w-full rounded-xl bg-[var(--bg)] border border-[var(--border)] p-3 text-sm" placeholder="Enter URL or text..." />
                         </div>
-                        <div className="grid grid-cols-3 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label className="block text-xs font-medium mb-1">Size (px)</label>
                                 <input type="number" min={128} max={1000} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-2 text-sm" />

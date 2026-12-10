@@ -24,7 +24,7 @@ function ToolInner() {
     const total = p * Math.pow(1 + r / 100, t);
     return (
         <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 space-y-4">
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div><label className="block text-xs mb-1">Principal</label><input type="number" value={p} onChange={(e) => setP(Number(e.target.value))} className="w-full rounded-xl bg-[var(--bg)] border border-[var(--border)] p-3 text-sm" /></div>
                 <div><label className="block text-xs mb-1">Rate (%)</label><input type="number" value={r} onChange={(e) => setR(Number(e.target.value))} className="w-full rounded-xl bg-[var(--bg)] border border-[var(--border)] p-3 text-sm" /></div>
                 <div><label className="block text-xs mb-1">Years</label><input type="number" value={t} onChange={(e) => setT(Number(e.target.value))} className="w-full rounded-xl bg-[var(--bg)] border border-[var(--border)] p-3 text-sm" /></div>

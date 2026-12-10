@@ -40,7 +40,7 @@ export default function ChmodCalculator() {
                 <p className="text-[var(--text-muted)] mb-6">Toggle permissions to get the exact octal and symbolic chmod command.</p>
 
                 <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 space-y-6">
-                    <div className="grid grid-cols-3 gap-4 text-center">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
                         {(['owner', 'group', 'public'] as const).map((role) => (
                             <div key={role} className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-3">
                                 <div className="font-bold capitalize">{role}</div>

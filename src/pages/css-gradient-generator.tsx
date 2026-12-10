@@ -39,7 +39,7 @@ export default function CssGradientGenerator() {
 
                 <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 space-y-5">
                     <div className="h-44 rounded-2xl border border-[var(--border)]" style={{ background: `linear-gradient(${angle}deg, ${c1}, ${c2})` }} />
-                    <div className="grid grid-cols-3 gap-4 items-center">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
                         <div>
                             <label className="block text-xs font-medium mb-1">Color 1</label>
                             <input type="color" value={c1} onChange={(e) => setC1(e.target.value)} className="w-full h-10 rounded-lg cursor-pointer" />
