@@ -8,6 +8,7 @@ import Card from '@/components/Card';
 import Toast from '@/components/Toast';
 import SEO from '@/components/SEO';
 import ResumeTemplate from '@/components/ResumeTemplate';
+import { RESUME_TEMPLATES_250 } from '@/data/resumeTemplates250';
 import { resumeAPI, ResumeData } from '@/lib/api';
 import { LuUpload as Upload, LuFileText as FileText, LuDownload as Download, LuSave as Save, LuPalette as Palette, LuUser as User, LuBriefcase as Briefcase, LuGraduationCap as GraduationCap, LuCode as Code, LuGlobe as Globe, LuPlus as Plus, LuTrash2 as Trash2, LuPenLine as Edit3, LuChevronRight as ChevronRight, LuCircleCheck as CheckCircle, LuLayoutDashboard as Layout, LuEye as Eye, LuX as X, LuClock as Clock, LuUsers as Users, LuBookOpen as BookOpen, LuHeart as Heart, LuSparkles as Sparkles, LuChevronDown as ChevronDown, LuSearch as Search } from "react-icons/lu";
 import { LuTriangleAlert as AlertTriangle } from "react-icons/lu";
@@ -135,7 +136,7 @@ const INITIAL_DATA: ResumeData = {
     patents: [{ title: 'Distributed Database Consistency', date: '2025', description: 'System for resolving cross-node conflicts.' }],
     speakingEngagements: [{ title: 'Keynote: The Future of React', event: 'ReactConf', date: 'Oct 2025' }],
     testimonials: [{ name: 'Sarah Jenkins', quote: 'An exceptional engineer who elevated our entire team.', position: 'VP of Engineering' }],
-    template: 'modern',
+    template: 't1',
     color: '#3b82f6',
     font: 'Inter',
     styling: {
@@ -151,70 +152,34 @@ const INITIAL_DATA: ResumeData = {
     }
 };
 
-const TEMPLATES = [
-    { id: 'modern', name: 'Modern Professional' },
-    { id: 'classic', name: 'Classic Serif' },
-    { id: 'elegant', name: 'Premium Sidebar' },
-    { id: 'executive', name: 'Corporate Executive' },
-    { id: 'minimalist', name: 'Minimalist Luxe' },
-    { id: 'creative', name: 'Creative Portfolio' },
-    { id: 'tech', name: 'Developer Terminal' },
-    { id: 'bold', name: 'Impact High-Contrast' },
-    { id: 'soft', name: 'Organic Soft-UI' },
-    { id: 'neon', name: 'Neon Dark-Mode' },
-    { id: 'metro', name: 'Metro Grid-Sync' },
-    { id: 'brutal', name: 'Neo-Brutalism' },
-    { id: 'vogue', name: 'Vogue Editorial' },
-    { id: 'geometric', name: 'Geometric Fluid' },
-    { id: 'timeline', name: 'Vertical Timeline' },
-    { id: 'formal', name: 'Academic Formal' },
-    { id: 'compact', name: 'Dense Compact' },
-    { id: 'slate', name: 'Deep Slate Dark' },
-    { id: 'minimalSidebar', name: 'Minimal Icon Sidebar' },
-    { id: 'gradient', name: 'Gradient Flow' },
-    { id: 'accent', name: 'Bold Accent Sidebar' },
-    { id: 'folio', name: 'Portfolio Exhibition' },
-    { id: 'hybrid', name: 'Hybrid Multi-Column' },
-    { id: 'clean', name: 'Clean Swiss Design' },
-    { id: 'monochrome', name: 'Monochrome Mastery' },
-    // AI-Inspired Templates
-    { id: 'cyber', name: 'AI Matrix Theme' },
-    { id: 'glass', name: 'Frosted Glass UI' },
-    { id: 'neural', name: 'Neural Grid' },
-    { id: 'hologram', name: 'Holograph Pro' },
-    { id: 'focus', name: 'Precision Focus' },
-    { id: 'data', name: 'Data Metadata' },
-    { id: 'organic', name: 'Organic Fluid' },
-    { id: 'terminal', name: 'CLI Root Access' },
-    { id: 'nebula', name: 'Deep Nebula' },
-    { id: 'prism', name: 'Prism Spectrum' },
-    { id: 'quantum', name: 'Quantum Pulse' },
-    { id: 'atlas', name: 'Global Atlas' },
-    { id: 'vector', name: 'Vector Flow' },
-    { id: 'aurora', name: 'Aurora Sky' },
-    { id: 'cryptic', name: 'Cryptic Code' },
-    { id: 'zenith', name: 'Zenith Peak' },
-    { id: 'orbit', name: 'Orbit Motion' },
-    { id: 'pulse', name: 'Pulse Signal' },
-    { id: 'fission', name: 'Atomic Fission' },
-    { id: 'glitch', name: 'Cyber Glitch' },
-    { id: 'echo', name: 'Visual Echo' },
-    { id: 'void', name: 'Deep Void' },
-    { id: 'stellar', name: 'Stellar Galaxy' },
-    { id: 'pixel', name: 'Retro Pixel' },
-    { id: 'apex', name: 'Apex Elite' },
-    // Simple & Minimalist Templates (New)
-    { id: 'simple_sidebar', name: 'Elegant Sidebar' },
-    { id: 'modern_elegant', name: 'Modern Elegant' },
-    { id: 'airy_minimal', name: 'Airy Minimal' },
-    { id: 'traditional_clean', name: 'Traditional Clean' },
-    { id: 'compact_modern', name: 'Compact Modern' },
-    { id: 'executive_minimal', name: 'Executive Minimal' },
-    { id: 'technical_lite', name: 'Technical Lite' },
-    { id: 'basic_academic', name: 'Academic Scholar' },
-    { id: 'airy_professional', name: 'Airy Professional' },
-    { id: 'minimal_classic', name: 'Minimal Classic' },
-];
+const TEMPLATES = RESUME_TEMPLATES_250;
+
+const THUMBNAIL_RESUME_DATA: ResumeData = {
+    template: 't1',
+    personalInfo: {
+        fullName: 'Alexandra Carter',
+        email: 'alex@example.com',
+        phone: '+1 (555) 234-7890',
+        address: 'San Francisco, CA',
+        summary: 'Senior Software Engineer with 7+ years of experience building scalable web applications.',
+    },
+    experience: [
+        { company: 'Stripe', position: 'Senior Software Engineer', location: 'SF', startDate: '2022', endDate: 'Present', current: true, description: 'Led payment dashboard development used by 2M+ merchants.\nArchitected micro-frontend system reducing load time by 42%.' },
+        { company: 'Airbnb', position: 'Software Engineer II', location: 'SF', startDate: '2019', endDate: '2021', current: false, description: 'Built critical booking flow features handling $1B+ in transactions.\nImproved conversion rates by 18% via A/B testing.' },
+        { company: 'HubSpot', position: 'Software Engineer', location: 'Boston', startDate: '2017', endDate: '2019', current: false, description: 'Developed CRM integrations and REST APIs for 50,000+ customers.' },
+    ],
+    education: [
+        { school: 'UC Berkeley', degree: 'B.S. Computer Science', fieldOfStudy: 'CS', location: 'CA', startDate: '2013', endDate: '2017', description: '' },
+    ],
+    skills: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'AWS', 'Docker'],
+    projects: [
+        { name: 'OpenFlow API Gateway', link: 'github.com/openflow', description: 'Open-source API gateway with rate limiting and real-time analytics.', technologies: ['Node.js', 'Redis'] },
+        { name: 'Budgetly SaaS', link: 'budgetly.app', description: 'Full-stack personal finance app with 1,800+ active users.', technologies: ['Next.js', 'PostgreSQL'] },
+    ],
+    languages: [{ language: 'English', proficiency: 'Native' }, { language: 'Spanish', proficiency: 'Conversational' }],
+    color: '#6366f1',
+    font: 'Inter',
+};
 
 export default function ResumeBuilder() {
     const [step, setStep] = useState(1);
@@ -229,6 +194,7 @@ export default function ResumeBuilder() {
     const [resumeContentHeight, setResumeContentHeight] = useState(1123); // Default A4 height in px
     const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
     const [templateDropdownOpen, setTemplateDropdownOpen] = useState(false);
+    const [customStyle, setCustomStyle] = useState<Record<string, any>>({});
     const [templateSearch, setTemplateSearch] = useState('');
     const templateDropdownRef = useRef<HTMLDivElement>(null);
     const { user } = useAuthStore();
@@ -678,7 +644,7 @@ export default function ResumeBuilder() {
                                                     <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-faint)]" />
                                                     <input
                                                         type="text"
-                                                        placeholder="Search 50+ templates..."
+                                                        placeholder="Search 240+ templates..."
                                                         value={templateSearch}
                                                         onChange={(e) => setTemplateSearch(e.target.value)}
                                                         className="w-full bg-[var(--bg)] text-xs pl-8 pr-3 py-2 rounded-xl border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-faint)] outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent-ring)]"
@@ -1408,7 +1374,7 @@ export default function ResumeBuilder() {
                                     <div className="relative w-[357px] h-[505px] transition-all duration-500 group-hover:scale-[1.02]">
                                         <div className="absolute top-0 left-0 origin-top-left scale-[0.45] pointer-events-none shadow-xl border border-[var(--border)] rounded overflow-hidden">
                                             <div className="bg-white">
-                                                <ResumeTemplate data={resumeData} template={resumeData.template} primaryColor={resumeData.color} />
+                                                <ResumeTemplate data={resumeData} template={resumeData.template} primaryColor={resumeData.color} customStyle={customStyle} />
                                             </div>
                                         </div>
                                     </div>
@@ -1556,6 +1522,127 @@ export default function ResumeBuilder() {
                                     </div>
                                 </div>
 
+                                <div className="p-5 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-sm space-y-4">
+                                    <div className="flex items-center justify-between">
+                                        <label className="text-[10px] text-[var(--text-muted)] uppercase font-extrabold tracking-widest">Pro Customizations (20+)</label>
+                                        <button onClick={() => setCustomStyle({})} className="text-[10px] font-bold text-[var(--accent)] hover:underline">Reset</button>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-3 text-xs">
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Custom Accent</span>
+                                            <input type="color" value={resumeData.color || '#6366f1'} onChange={(e) => setResumeData({ ...resumeData, color: e.target.value })} className="w-full h-8 rounded cursor-pointer" />
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Text Color</span>
+                                            <input type="color" value={customStyle.textColor || '#334155'} onChange={(e) => setCustomStyle(s => ({ ...s, textColor: e.target.value }))} className="w-full h-8 rounded cursor-pointer" />
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Paper Tint</span>
+                                            <select value={customStyle.paperBg || '#ffffff'} onChange={(e) => setCustomStyle(s => ({ ...s, paperBg: e.target.value }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value="#ffffff">Pure White</option>
+                                                <option value="#f8fafc">Cool Slate</option>
+                                                <option value="#fffbeb">Warm Cream</option>
+                                                <option value="#f0fdf4">Soft Mint</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Header Align</span>
+                                            <select value={customStyle.headerAlign || 'left'} onChange={(e) => setCustomStyle(s => ({ ...s, headerAlign: e.target.value }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value="left">Left</option>
+                                                <option value="center">Center</option>
+                                                <option value="right">Right</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Line Height ({customStyle.lineHeight || 1.5})</span>
+                                            <input type="range" min={1.2} max={2.0} step={0.1} value={customStyle.lineHeight || 1.5} onChange={(e) => setCustomStyle(s => ({ ...s, lineHeight: Number(e.target.value) }))} className="w-full" />
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Section Gap ({customStyle.sectionGap || 24}px)</span>
+                                            <input type="range" min={10} max={40} value={customStyle.sectionGap || 24} onChange={(e) => setCustomStyle(s => ({ ...s, sectionGap: Number(e.target.value) }))} className="w-full" />
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Page Padding ({customStyle.pagePadding || 36}px)</span>
+                                            <input type="range" min={16} max={56} value={customStyle.pagePadding || 36} onChange={(e) => setCustomStyle(s => ({ ...s, pagePadding: Number(e.target.value) }))} className="w-full" />
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Letter Spacing</span>
+                                            <input type="range" min={-0.02} max={0.08} step={0.01} value={customStyle.letterSpacing || 0} onChange={(e) => setCustomStyle(s => ({ ...s, letterSpacing: Number(e.target.value) }))} className="w-full" />
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Skill Pill Radius</span>
+                                            <select value={customStyle.pillRadius ?? 9999} onChange={(e) => setCustomStyle(s => ({ ...s, pillRadius: Number(e.target.value) }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value={0}>Square</option>
+                                                <option value={4}>Rounded</option>
+                                                <option value={9999}>Pill</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Name Case</span>
+                                            <select value={customStyle.nameTransform || 'none'} onChange={(e) => setCustomStyle(s => ({ ...s, nameTransform: e.target.value }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value="none">Normal</option>
+                                                <option value="uppercase">UPPERCASE</option>
+                                                <option value="capitalize">Capitalize</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Heading Case</span>
+                                            <select value={customStyle.headingTransform || 'uppercase'} onChange={(e) => setCustomStyle(s => ({ ...s, headingTransform: e.target.value }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value="uppercase">UPPERCASE</option>
+                                                <option value="capitalize">Capitalize</option>
+                                                <option value="none">Normal</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Heading Border</span>
+                                            <select value={customStyle.headingBorder || 'solid'} onChange={(e) => setCustomStyle(s => ({ ...s, headingBorder: e.target.value }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value="solid">Solid</option>
+                                                <option value="dashed">Dashed</option>
+                                                <option value="dotted">Dotted</option>
+                                                <option value="none">None</option>
+                                            </select>
+                                        </div>
+                                        <div className="col-span-2">
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Project &amp; List Pointer Pattern</span>
+                                            <select value={customStyle.projMarker || 'default'} onChange={(e) => setCustomStyle(s => ({ ...s, projMarker: e.target.value }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value="default">Default Bullets (•)</option>
+                                                <option value="dash">Dashed (–)</option>
+                                                <option value="arrow">Arrow (→)</option>
+                                                <option value="check">Checkmark (✓)</option>
+                                                <option value="star">Star (★)</option>
+                                                <option value="number">Numbered (1. 2.)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Page Border</span>
+                                            <select value={customStyle.pageBorder || ''} onChange={(e) => setCustomStyle(s => ({ ...s, pageBorder: e.target.value }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value="">None</option>
+                                                <option value="solid">Solid</option>
+                                                <option value="dashed">Dashed</option>
+                                                <option value="double">Double</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Name Weight</span>
+                                            <select value={customStyle.nameWeight || '800'} onChange={(e) => setCustomStyle(s => ({ ...s, nameWeight: e.target.value }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value="600">SemiBold</option>
+                                                <option value="700">Bold</option>
+                                                <option value="800">ExtraBold</option>
+                                                <option value="900">Black</option>
+                                            </select>
+                                        </div>
+                                        <div className="col-span-2">
+                                            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Bullet Style</span>
+                                            <select value={customStyle.bulletStyle || 'disc'} onChange={(e) => setCustomStyle(s => ({ ...s, bulletStyle: e.target.value }))} className="w-full rounded-lg bg-[var(--bg)] border border-[var(--border)] p-1.5 text-xs">
+                                                <option value="disc">Disc</option>
+                                                <option value="circle">Circle</option>
+                                                <option value="square">Square</option>
+                                                <option value="none">None</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div className="space-y-3 pt-4">
                                     <Button variant="secondary" className="w-full text-xs font-bold py-3 bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)]" onClick={handleSave}>
                                         <Save size={16} className="mr-2 text-[var(--accent)]" /> Save Cloud Backup
@@ -1577,7 +1664,7 @@ export default function ResumeBuilder() {
                                             style={{ width: '794px', transform: `scale(${previewScale})`, transformOrigin: 'top left' }}
                                         >
                                             <div ref={resumeRef} className="w-[794px] bg-white">
-                                                <ResumeTemplate data={resumeData} template={resumeData.template} primaryColor={resumeData.color} />
+                                                <ResumeTemplate data={resumeData} template={resumeData.template} primaryColor={resumeData.color} customStyle={customStyle} />
                                             </div>
                                         </div>
                                     </div>
@@ -1610,8 +1697,8 @@ export default function ResumeBuilder() {
                                             >
                                                 {/* Thumbnail Rendering */}
                                                 <div className="aspect-[1/1.414] bg-white overflow-hidden relative grayscale-[0.5] group-hover:grayscale-0 transition-all duration-700">
-                                                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[794px] origin-top scale-[0.23] sm:scale-[0.2] md:scale-[0.25] pointer-events-none transform-gpu">
-                                                        <ResumeTemplate data={resumeData} template={t.id} primaryColor={resumeData.color} />
+                                                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[794px] origin-top scale-[0.18] sm:scale-[0.17] md:scale-[0.18] pointer-events-none transform-gpu">
+                                                        <ResumeTemplate data={THUMBNAIL_RESUME_DATA} template={t.id} />
                                                     </div>
                                                 </div>
 
