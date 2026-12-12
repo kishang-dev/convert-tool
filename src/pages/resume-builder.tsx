@@ -264,6 +264,10 @@ export default function ResumeBuilder() {
         }
     };
 
+    const handleSelectTemplate = React.useCallback((id: string) => {
+        setResumeData(prev => ({ ...prev, template: id }));
+    }, []);
+
     const handleExport = () => {
         window.print();
     };
