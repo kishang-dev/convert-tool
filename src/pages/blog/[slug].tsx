@@ -81,7 +81,7 @@ export default function BlogPost() {
             {sections.length > 0 && (
                 <aside
                     aria-label="Article sections"
-                    className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-1"
+                    className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-[3px] max-h-[65vh] overflow-y-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                     {sections.map((sec) => {
                         const isActive = activeSec === sec.id;
@@ -128,7 +128,7 @@ export default function BlogPost() {
             {sections.length > 0 && (
                 <aside
                     aria-label="Article sections"
-                    className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-1"
+                    className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-[3px] max-h-[65vh] overflow-y-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                     {sections.map((sec) => {
                         const isActive = activeSec === sec.id;
@@ -197,7 +197,7 @@ export default function BlogPost() {
             {sections.length > 0 && (
                 <aside
                     aria-label="Article sections"
-                    className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-1"
+                    className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-[3px] max-h-[65vh] overflow-y-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                     {sections.map((sec) => {
                         const isActive = activeSec === sec.id;
