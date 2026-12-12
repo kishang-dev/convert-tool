@@ -1369,18 +1369,14 @@ export default function ResumeBuilder() {
                                     </Button>
                                 </div>
 
-                                <div className="bg-[var(--surface)] rounded border border-[var(--border)] p-8 h-full flex justify-center items-start overflow-hidden relative group">
-                                    {/* The Wrapper: Fixed dimensions to match the scaled resume (794 * 0.45 = ~357) */}
-                                    <div className="relative w-[357px] h-[505px] transition-all duration-500 group-hover:scale-[1.02]">
-                                        <div className="absolute top-0 left-0 origin-top-left scale-[0.45] pointer-events-none shadow-xl border border-[var(--border)] rounded overflow-hidden">
+                                <div className="bg-[var(--surface)] rounded border border-[var(--border)] p-2 max-h-[75vh] flex justify-center items-start overflow-y-auto relative group">
+                                    {/* The Wrapper: Fixed dimensions to match the scaled resume (794 * 0.62 = ~492) */}
+                                    <div className="relative w-[492px] h-[696px] transition-all duration-500">
+                                        <div className="absolute top-0 left-0 origin-top-left scale-[0.62] pointer-events-none shadow-xl border border-[var(--border)] rounded overflow-hidden">
                                             <div className="bg-white">
                                                 <ResumeTemplate data={resumeData} template={resumeData.template} primaryColor={resumeData.color} customStyle={customStyle} />
                                             </div>
                                         </div>
-                                    </div>
-
-                                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-6 py-2 bg-[var(--accent)] text-white rounded shadow-lg text-[9px] uppercase tracking-[0.3em] font-black z-20">
-                                        Live Rendering
                                     </div>
                                 </div>
                             </div>
