@@ -35,15 +35,40 @@ export default function BlogPost() {
             .finally(() => setLoading(false));
     }, [slug]);
 
+    const [activeSec, setActiveSec] = useState<string>('');
+
+    const sections = React.useMemo(() => {
+        const text = blog?.content || '';
+        const list: { id: string; title: string }[] = [];
+        text.split(/\r?\n/).forEach((line: string, i: number) => {
+            const clean = line.trim();
+            if (/^#{2,3}\s+/.test(clean)) {
+                list.push({ id: `sec-${i}`, title: clean.replace(/^#{2,3}\s+/, '').trim() });
+            }
+        });
+        return list;
+    }, [blog?.content]);
+
+    const scrollToSection = (id: string) => {
+        setActiveSec(id);
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
     const renderContent = (text: string) => {
         if (!text) return null;
-        return text.split(/\r?\n\r?\n/).map((block, i) => {
-            const cleanBlock = block.trim();
-            if (!cleanBlock) return null;
-            if (cleanBlock.startsWith('## ')) {
-                return <h2 key={i} className="text-2xl sm:text-3xl font-bold font-['Sora',sans-serif] mt-10 mb-4 text-[var(--text)]">{cleanBlock.replace('## ', '').trim()}</h2>;
+        return text.split(/\r?\n/).map((line, i) => {
+            const clean = line.trim();
+            if (!clean) return null;
+            if (clean === '---') {
+                return <hr key={i} className="border-[var(--border)] my-8" />;
             }
-            return <p key={i} className="text-base sm:text-[17px] text-[var(--text-muted)] leading-[1.8] font-['Poppins',sans-serif] mb-6">{cleanBlock}</p>;
+            if (clean.startsWith('### ')) {
+                return <h3 id={`sec-${i}`} key={i} className="scroll-mt-24 text-xl sm:text-2xl font-bold font-['Sora',sans-serif] mt-8 mb-3 text-[var(--text)]">{clean.replace(/^###\s+/, '').trim()}</h3>;
+            }
+            if (clean.startsWith('## ')) {
+                return <h2 id={`sec-${i}`} key={i} className="scroll-mt-24 text-2xl sm:text-3xl font-bold font-['Sora',sans-serif] mt-10 mb-4 text-[var(--text)]">{clean.replace(/^##\s+/, '').trim()}</h2>;
+            }
+            return <p key={i} className="text-base sm:text-[17px] text-[var(--text-muted)] leading-[1.8] font-['Poppins',sans-serif] mb-5">{clean}</p>;
         });
     };
 
@@ -51,6 +76,38 @@ export default function BlogPost() {
         return (
             <div className="min-h-screen bg-[var(--bg)] flex flex-col">
                 <Navbar />
+
+            {/* ChatGPT-style Right-Side Section Minimap */}
+            {sections.length > 0 && (
+                <aside
+                    aria-label="Article sections"
+                    className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-1"
+                >
+                    {sections.map((sec) => {
+                        const isActive = activeSec === sec.id;
+                        return (
+                            <button
+                                key={sec.id}
+                                type="button"
+                                onClick={() => scrollToSection(sec.id)}
+                                className="group relative flex items-center gap-2 py-0.5 pl-2 cursor-pointer"
+                                aria-label={`Jump to ${sec.title}`}
+                            >
+                                <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-150 whitespace-nowrap max-w-[240px] truncate px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] shadow-lg text-xs font-medium text-[var(--text)]">
+                                    {sec.title}
+                                </span>
+                                <span
+                                    className={`block h-[3px] rounded-full transition-all duration-150 ${
+                                        isActive
+                                            ? 'w-8 bg-[var(--accent)]'
+                                            : 'w-5 bg-slate-400/70 group-hover:w-8 group-hover:bg-[var(--accent)]'
+                                    }`}
+                                />
+                            </button>
+                        );
+                    })}
+                </aside>
+            )}
                 <main className="flex-1 max-w-4xl mx-auto px-6 py-12 w-full animate-pulse">
                     <div className="h-8 bg-[var(--surface)] rounded w-1/3 mb-6" />
                     <div className="h-14 bg-[var(--surface)] rounded mb-4" />
@@ -66,6 +123,38 @@ export default function BlogPost() {
         return (
             <div className="min-h-screen bg-[var(--bg)] flex flex-col items-center justify-center text-[var(--text)]">
                 <Navbar />
+
+            {/* ChatGPT-style Right-Side Section Minimap */}
+            {sections.length > 0 && (
+                <aside
+                    aria-label="Article sections"
+                    className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-1"
+                >
+                    {sections.map((sec) => {
+                        const isActive = activeSec === sec.id;
+                        return (
+                            <button
+                                key={sec.id}
+                                type="button"
+                                onClick={() => scrollToSection(sec.id)}
+                                className="group relative flex items-center gap-2 py-0.5 pl-2 cursor-pointer"
+                                aria-label={`Jump to ${sec.title}`}
+                            >
+                                <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-150 whitespace-nowrap max-w-[240px] truncate px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] shadow-lg text-xs font-medium text-[var(--text)]">
+                                    {sec.title}
+                                </span>
+                                <span
+                                    className={`block h-[3px] rounded-full transition-all duration-150 ${
+                                        isActive
+                                            ? 'w-8 bg-[var(--accent)]'
+                                            : 'w-5 bg-slate-400/70 group-hover:w-8 group-hover:bg-[var(--accent)]'
+                                    }`}
+                                />
+                            </button>
+                        );
+                    })}
+                </aside>
+            )}
                 <div className="text-center py-20">
                     <h1 className="text-5xl font-bold mb-4">404</h1>
                     <p className="text-[var(--text-muted)] mb-6">Blog post not found.</p>
@@ -103,6 +192,38 @@ export default function BlogPost() {
             </Head>
 
             <Navbar />
+
+            {/* ChatGPT-style Right-Side Section Minimap */}
+            {sections.length > 0 && (
+                <aside
+                    aria-label="Article sections"
+                    className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-1"
+                >
+                    {sections.map((sec) => {
+                        const isActive = activeSec === sec.id;
+                        return (
+                            <button
+                                key={sec.id}
+                                type="button"
+                                onClick={() => scrollToSection(sec.id)}
+                                className="group relative flex items-center gap-2 py-0.5 pl-2 cursor-pointer"
+                                aria-label={`Jump to ${sec.title}`}
+                            >
+                                <span className="pointer-events-none opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-150 whitespace-nowrap max-w-[240px] truncate px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] shadow-lg text-xs font-medium text-[var(--text)]">
+                                    {sec.title}
+                                </span>
+                                <span
+                                    className={`block h-[3px] rounded-full transition-all duration-150 ${
+                                        isActive
+                                            ? 'w-8 bg-[var(--accent)]'
+                                            : 'w-5 bg-slate-400/70 group-hover:w-8 group-hover:bg-[var(--accent)]'
+                                    }`}
+                                />
+                            </button>
+                        );
+                    })}
+                </aside>
+            )}
 
             <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 md:py-12 animate-fadeIn">
                 <div className="mb-2 sm:hidden">

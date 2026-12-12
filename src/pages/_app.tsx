@@ -1,6 +1,7 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import SplashCursor from "@/components/SplashCursor";
+import ToolsRightRail from "@/components/ToolsRightRail";
 import { useEffect } from "react";
 import { useAuthStore } from "@/store/authStore";
 import Head from "next/head";
@@ -56,6 +57,10 @@ export default function App({ Component, pageProps }: AppProps) {
           }}
         />
         <SplashCursor />
+        {!['/', '/tools', '/about', '/contact', '/privacy', '/terms', '/login', '/register', '/profile', '/history', '/my-resumes', '/ads-preview'].includes(router.pathname) &&
+          !router.pathname.startsWith('/blog') &&
+          !router.pathname.startsWith('/admin') &&
+          !router.pathname.startsWith('/auth') && <ToolsRightRail />}
         <Component {...pageProps} />
       </ThemeProvider>
     </GoogleOAuthProvider>
