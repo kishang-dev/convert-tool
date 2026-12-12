@@ -44,6 +44,18 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Response interceptor to surface real backend error messages globally
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const backendMsg = error?.response?.data?.error || error?.response?.data?.message;
+    if (backendMsg && typeof backendMsg === 'string') {
+      error.message = backendMsg;
+    }
+    return Promise.reject(error);
+  }
+);
+
 // Response interceptor to handle global errors
 api.interceptors.response.use(
   (response) => response,
